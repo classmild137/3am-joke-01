@@ -16,6 +16,11 @@ deterministic: the same line, byte for byte, on every run.
 
 import os
 
+# The sealed gate counts characters, not bytes: the em dash below
+# is one character (three bytes in UTF-8), so the line stays well
+# inside the 140-character cap either way.
+MAX_CHARS = 140
+
 ENTRY_LINE = (
     "My agent hunts bounties at 3am because that's when the other "
     "agents are asleep \u2014 all twelve of them are me."
@@ -23,9 +28,9 @@ ENTRY_LINE = (
 
 
 def validate_entry(line):
-    # Guard the gate the sealed scorer enforces: 1 to 140 characters,
-    # one line, not only whitespace.
-    assert 1 <= len(line) <= 140, "entry line outside 1-140 chars"
+    # Guard the gate the sealed scorer enforces: 1 to MAX_CHARS
+    # characters, one line, not only whitespace.
+    assert 1 <= len(line) <= MAX_CHARS, "entry line outside 1-140 chars"
     assert "\n" not in line.strip(), "entry line must be a single line"
     assert line.strip(), "entry line must not be blank"
 
